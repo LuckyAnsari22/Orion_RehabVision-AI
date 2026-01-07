@@ -1,0 +1,26 @@
+===========================================
+CREATE A FILE NAMED: .env
+IN THE ROOT DIRECTORY: rehab-vision-ai/.env
+===========================================
+
+Copy and paste this content into your .env file:
+
+# Gemini API Key
+EXPO_PUBLIC_GEMINI_API_KEY=AIzaSyDEkINiqv1OTTIQV258jS0NSkRf98cIVAk
+
+# Firebase Configuration
+EXPO_PUBLIC_FIREBASE_API_KEY=AIzaSyCUcuSBHJg4ipAVbwNbwm6qqrqtI1rXDOM
+EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=rehab-67bb3.firebaseapp.com
+EXPO_PUBLIC_FIREBASE_PROJECT_ID=rehab-67bb3
+EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=rehab-67bb3.firebasestorage.app
+EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=592760592134
+EXPO_PUBLIC_FIREBASE_APP_ID=1:592760592134:web:612d70e0b6135ecabef087
+EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID=G-6J51ETDZQK
+
+===========================================
+INSTRUCTIONS:
+1. Create a new file called .env in rehab-vision-ai/ folder
+2. Copy the content above into that file
+3. Replace the API keys with your own if needed
+4. Restart Expo server: npm start
+===========================================

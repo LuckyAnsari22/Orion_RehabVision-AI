@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoveNet Model Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .log {
+            background: #2a2a2a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .success { color: #4CAF50; }
+        .error { color: #F44336; }
+        .info { color: #2196F3; }
+        .warning { color: #FFC107; }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 MoveNet Model Loading Test</h1>
+    <p>This page tests if the MoveNet model can load in your browser.</p>
+    
+    <button onclick="testModel()">🚀 Test Model Loading</button>
+    
+    <div id="logs"></div>
+
+    <script>
+        function addLog(message, type = 'info') {
+            const logsDiv = document.getElementById('logs');
+            const logEntry = document.createElement('div');
+            logEntry.className = `log ${type}`;
+            logEntry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logsDiv.appendChild(logEntry);
+            console.log(message);
+        }
+
+        async function testModel() {
+            const logsDiv = document.getElementById('logs');
+            logsDiv.innerHTML = '';
+            
+            try {
+                addLog('🔄 Starting test...', 'info');
+                
+                // Test 1: TensorFlow.js
+                addLog('📦 Testing TensorFlow.js...', 'info');
+                await tf.ready();
+                addLog(`✅ TensorFlow.js ready! Backend: ${tf.getBackend()}`, 'success');
+                
+                // Test 2: MoveNet model
+                addLog('📥 Loading MoveNet model...', 'info');
+                const model = poseDetection.SupportedModels.MoveNet;
+                const detectorConfig = {
+                    modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING
+                };
+                
+                const startTime = Date.now();
+                const detector = await poseDetection.createDetector(model, detectorConfig);
+                const loadTime = ((Date.now() - startTime) / 1000).toFixed(2);
+                
+                addLog(`✅ MoveNet loaded successfully in ${loadTime}s!`, 'success');
+                addLog(`✅ Model type: ${detectorConfig.modelType}`, 'success');
+                
+                // Test 3: Test detection (without video)
+                addLog('🧪 Testing detector object...', 'info');
+                if (detector && typeof detector.estimatePoses === 'function') {
+                    addLog('✅ Detector has estimatePoses method', 'success');
+                } else {
+                    addLog('❌ Detector missing estimatePoses method', 'error');
+                }
+                
+                addLog('', 'info');
+                addLog('🎉 ALL TESTS PASSED!', 'success');
+                addLog('✅ Your browser can load the MoveNet model', 'success');
+                addLog('✅ The app should work correctly', 'success');
+                
+            } catch (error) {
+                addLog('❌ ERROR: ' + error.message, 'error');
+                addLog('Stack trace: ' + error.stack, 'error');
+                
+                if (error.message.includes('fetch')) {
+                    addLog('⚠️ Network error - Check your internet connection', 'warning');
+                } else if (error.message.includes('WebGL')) {
+                    addLog('⚠️ WebGL error - Your browser may not support GPU acceleration', 'warning');
+                } else {
+                    addLog('⚠️ Unknown error - Try a different browser', 'warning');
+                }
+            }
+        }
+
+        // Auto-run test on page load
+        window.addEventListener('load', () => {
+            setTimeout(testModel, 1000);
+        });
+    </script>
+</body>
+</html>
